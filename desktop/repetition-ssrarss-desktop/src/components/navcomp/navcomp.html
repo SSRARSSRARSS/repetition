@@ -1,0 +1,9 @@
+<main>
+    @for (view of viewList();track $index){
+    <div class="view-link">
+        <a [routerLink]="['/category',returnViewId(view)]"
+            >{{ returnViewName(view) }}</a
+        >
+    </div>
+    }
+</main>

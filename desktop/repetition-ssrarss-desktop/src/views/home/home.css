@@ -1,0 +1,41 @@
+:host {
+    display: block;
+    position: relative;
+    height: 100%;
+}
+.background-div {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    display: flex;
+    flex-wrap: wrap;
+    overflow: hidden;
+    justify-content: center;
+    align-items: center;
+}
+.background-char {
+    color: white;
+    opacity: 0.5;
+    padding: 0.5em;
+    font-size: xx-large;
+    text-align: center;
+    transition: ease-in-out 1.5s;
+}
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    position: relative;
+    height: 100%;
+    width: 100%;
+    z-index: 1;
+    background-color: transparent;
+}
+.writing {
+    border: solid 0.25em;
+    border-radius: 1.5em;
+    padding: 1em;
+    text-align: center;
+}
