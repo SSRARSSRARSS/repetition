@@ -1,10 +1,12 @@
 import { Component, signal } from "@angular/core";
 import { RouterOutlet } from "@angular/router";
 import { invoke } from "@tauri-apps/api/core";
+import { Navcomp } from "../components/navcomp/navcomp";
+import { Mainpanel } from "../components/mainpanel/mainpanel";
 
 @Component({
   selector: "app-root",
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, Navcomp,Mainpanel],
   templateUrl: "./app.component.html",
   styleUrl: "./app.component.css",
 })
