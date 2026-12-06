@@ -9,4 +9,13 @@ export class ViewCmd {
     async getView(id: number): Promise<Array<any>>{
         return await invoke('get_view',{id})
     }
+    async addView(name: String, background: String): Promise<boolean>{
+        let nameToAdd = name.normalize()
+        let bgToAdd = JSON.stringify(background.split(","))
+        console.log(bgToAdd)
+        let val = await invoke('add_view', { name:nameToAdd, background:bgToAdd })
+        console.log(val)
+        window.location.reload()
+        return true
+    }
 }

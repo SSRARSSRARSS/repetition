@@ -34,8 +34,7 @@ main {
     background-color: transparent;
 }
 .writing {
-    border: solid 0.25em;
-    border-radius: 1.5em;
+    border: solid #666 0.25em;
     padding: 1em;
     text-align: center;
 }

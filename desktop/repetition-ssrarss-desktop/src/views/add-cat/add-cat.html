@@ -1,0 +1,11 @@
+<main>
+    <div id="name">
+        <input type="text" placeholder="name" [(ngModel)]="nameInp" />
+    </div>
+    <br /><br />
+    <div id="background">
+        <input type="text" placeholder="bg1,bg2,bg3..." [(ngModel)]="bgInp" />
+    </div>
+    <br /><br />
+    <div id="confirm" (click)="addCategory()">add-category</div>
+</main>

@@ -1,6 +1,6 @@
 use rusqlite::{Connection, Result, params};
 use std::string::String;
-use tauri::Manager;
+use tauri::{AppHandle, Manager};
 
 fn get_connection(app: &tauri::AppHandle) -> Result<Connection> {
     let app_data = app
@@ -67,4 +67,14 @@ pub fn get_all_views(app: &tauri::AppHandle) -> Result<Vec<(i64, String)>> {
     let mut stmt = conn.prepare("SELECT id, name FROM rcat")?;
     let rows = stmt.query_map([], |row| Ok((row.get(0)?, row.get(1)?)))?;
     rows.collect()
+}
+pub fn add_view(app: &tauri::AppHandle, name: String, background: String) -> Result<()> {
+    let conn = get_connection(app)?;
+
+    conn.execute(
+        "INSERT INTO rcat (name, background) VALUES (?1, ?2);",
+        params![name, background],
+    )?;
+
+    Ok(())
 }

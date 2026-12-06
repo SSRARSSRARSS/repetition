@@ -6,3 +6,11 @@
     background-color: #050505;
     color: white;
 }
+input {
+    border: solid #666 0.125em;
+    padding: 0.5em;
+    font-size: large;
+}
+body {
+    overflow-y: hidden;
+}
