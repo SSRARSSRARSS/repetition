@@ -1,3 +1,51 @@
+<div id="modals">
+    <div id="view-modal" [style.display]="viewModalDisplay" class="modal">
+        <div class="conf-cont">
+            <div class="descrip">{{ viewName() }}</div>
+            <input type="text" [(ngModel)]="viewNameNew" />
+        </div>
+        <br /><br />
+        <div class="conf-cont">
+            <div class="descrip">{{ viewBack() }}</div>
+            <input type="text" [(ngModel)]="viewBackNew" />
+        </div>
+        <br /><br />
+        <div class="conf-cont">
+            <div id="confirm" (click)="confirmView()">edit-category</div>
+            <div id="confirm" (click)="cancel()">edit-cancel</div>
+        </div>
+    </div>
+    <div id="item-modal" [style.display]="itemModalDisplay" class="modal">
+        ItemPlaceholder
+    </div>
+</div>
 <main>
-    <div>placeholder</div>
+    <div class="semi-ctn">
+        <section id="sect-l">
+            <table>
+                <thead>
+                    <th>itemName</th>
+                    <th></th>
+                </thead>
+            </table>
+        </section>
+        <section id="sect-r">
+            <table>
+                <thead>
+                    <th>catName</th>
+                    <th></th>
+                </thead>
+                <tbody>
+                    @for(view of viewList();track $index){
+                    <tr>
+                        <td>{{ returnViewName(view) }}</td>
+                        <td class="edit-btn" (click)="editModalView(view)">
+                            edit?
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </section>
+    </div>
 </main>

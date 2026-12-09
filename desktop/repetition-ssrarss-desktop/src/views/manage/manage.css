@@ -2,10 +2,67 @@ main {
     display: flex;
     justify-content: center;
     align-items: center;
-    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    position: relative;
+}
+section {
+    font-size: large;
+    border-right: solid #666 0.125em;
+    padding: 0.25em;
+    overflow-y: scroll;
+}
+#sect-l {
+    width: 70%;
+}
+#sect-r {
+    width: 30%;
+}
+.edit-btn {
+    color: #666;
+}
+td,
+th {
+    text-align: center;
+    padding: 0.25em;
+}
+.semi-ctn {
+    display: flex;
+    flex: row;
     height: 100%;
     width: 100%;
 }
+.modal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    border: solid #666 0.25em;
+    padding: 1em;
+    text-align: center;
+}
+
+#confirm {
+    padding: 0.5em;
+    border: solid #666 0.125em;
+    user-select: none;
+    cursor: pointer;
+    margin-left: 0.25em;
+    margin-right: 0.25em;
+}
+.conf-cont {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 div {
     font-size: large;
+}
+.descrip {
+    margin-right: 0.5em;
+    width: 50%;
+    min-width: 30%;
+    background: transparent;
 }
