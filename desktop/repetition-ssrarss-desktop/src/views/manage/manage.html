@@ -11,8 +11,9 @@
         </div>
         <br /><br />
         <div class="conf-cont">
-            <div id="confirm" (click)="confirmView()">edit-category</div>
-            <div id="confirm" (click)="cancel()">edit-cancel</div>
+            <div id="confirm" (click)="confirmView()">confirm</div>
+            <div id="confirm" (click)="cancel()">cancel</div>
+            <div id="confirm" (click)="deleteView()">delete</div>
         </div>
     </div>
     <div id="item-modal" [style.display]="itemModalDisplay" class="modal">
@@ -40,7 +41,7 @@
                     <tr>
                         <td>{{ returnViewName(view) }}</td>
                         <td class="edit-btn" (click)="editModalView(view)">
-                            edit?
+                            e?
                         </td>
                     </tr>
                     }

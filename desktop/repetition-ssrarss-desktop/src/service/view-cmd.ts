@@ -18,4 +18,10 @@ export class ViewCmd {
         window.location.reload()
         return true
     }
+    async deleteView(id: number): Promise<boolean>{
+        console.log(id)
+        let val = await invoke('del_view', { id: id })
+        window.location.reload()
+        return true
+    }
 }

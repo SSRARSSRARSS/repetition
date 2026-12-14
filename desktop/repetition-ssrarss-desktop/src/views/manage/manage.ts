@@ -45,6 +45,9 @@ export class Manage {
         console.log(this.viewBackNew)
         this.viewModalDisplay = 'none'
     }
+    deleteView() {
+        this.viewCMD.deleteView(this.currentView()[0])
+    }
     cancel() {
         this.viewModalDisplay = 'none'
         this.itemModalDisplay = 'none'

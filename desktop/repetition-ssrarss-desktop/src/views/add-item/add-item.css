@@ -1,0 +1,17 @@
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+}
+div {
+    font-size: large;
+}
+#confirm {
+    padding: 0.5em;
+    border: solid #666 0.125em;
+    user-select: none;
+    cursor: pointer;
+}

@@ -78,3 +78,10 @@ pub fn add_view(app: &tauri::AppHandle, name: String, background: String) -> Res
 
     Ok(())
 }
+pub fn del_view(app: &tauri::AppHandle, id: i64) -> Result<()> {
+    let conn = get_connection(app)?;
+
+    conn.execute("DELETE FROM rcat WHERE id = ?", params![id])?;
+
+    Ok(())
+}
