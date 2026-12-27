@@ -18,6 +18,15 @@ export class ViewCmd {
         window.location.reload()
         return true
     }
+    async updateView(id: number, name: String, background: String): Promise<boolean>{
+        let nameToUpdate = name.normalize()
+        let bgToUpdate = JSON.stringify(
+            background.split(",").map(s => s.trim()).filter(s => s.length > 0)
+        )
+        await invoke('update_view', { id, name: nameToUpdate, background: bgToUpdate })
+        window.location.reload()
+        return true
+    }
     async deleteView(id: number): Promise<boolean>{
         console.log(id)
         let val = await invoke('del_view', { id: id })

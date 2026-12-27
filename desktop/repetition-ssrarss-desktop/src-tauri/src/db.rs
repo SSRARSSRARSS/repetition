@@ -1,4 +1,4 @@
-use rusqlite::{Connection, Result, params};
+use rusqlite::{Connection, OptionalExtension, Result, params};
 use std::string::String;
 use tauri::{AppHandle, Manager};
 
@@ -13,7 +13,10 @@ fn get_connection(app: &tauri::AppHandle) -> Result<Connection> {
 
     let db_path = app_data.join("app.db");
 
-    Connection::open(db_path)
+    let conn = Connection::open(db_path)?;
+    // needed so that deleting a category also deletes its items (ON DELETE CASCADE)
+    conn.execute_batch("PRAGMA foreign_keys = ON;")?;
+    Ok(conn)
 }
 
 pub fn init(app: &tauri::AppHandle) -> Result<()> {
@@ -78,10 +81,129 @@ pub fn add_view(app: &tauri::AppHandle, name: String, background: String) -> Res
 
     Ok(())
 }
+pub fn update_view(
+    app: &tauri::AppHandle,
+    id: i64,
+    name: String,
+    background: String,
+) -> Result<()> {
+    let conn = get_connection(app)?;
+
+    conn.execute(
+        "UPDATE rcat SET name = ?2, background = ?3 WHERE id = ?1;",
+        params![id, name, background],
+    )?;
+
+    Ok(())
+}
 pub fn del_view(app: &tauri::AppHandle, id: i64) -> Result<()> {
     let conn = get_connection(app)?;
 
     conn.execute("DELETE FROM rcat WHERE id = ?", params![id])?;
+
+    Ok(())
+}
+
+#[derive(serde::Serialize)]
+pub struct Item {
+    pub id: i64,
+    pub rcatid: i64,
+    pub item: Option<String>,
+    pub descriptor: Option<String>,
+    #[serde(rename = "type")]
+    pub item_type: String,
+    pub answer: Option<String>,
+    pub fanswers: String,
+}
+
+fn row_to_item(row: &rusqlite::Row) -> Result<Item> {
+    Ok(Item {
+        id: row.get(0)?,
+        rcatid: row.get(1)?,
+        item: row.get(2)?,
+        descriptor: row.get(3)?,
+        item_type: row.get(4)?,
+        answer: row.get(5)?,
+        fanswers: row.get(6)?,
+    })
+}
+
+pub fn get_items(app: &tauri::AppHandle, rcatid: Option<i64>) -> Result<Vec<Item>> {
+    let conn = get_connection(app)?;
+    let mut stmt = conn.prepare(
+        "SELECT id, rcatid, item, descriptor, type, answer, fanswers
+         FROM ritems
+         WHERE (?1 IS NULL OR rcatid = ?1)
+         ORDER BY id;",
+    )?;
+    let rows = stmt.query_map(params![rcatid], row_to_item)?;
+    rows.collect()
+}
+pub fn get_item(app: &tauri::AppHandle, id: i64) -> Result<Item> {
+    let conn = get_connection(app)?;
+    let mut stmt = conn.prepare(
+        "SELECT id, rcatid, item, descriptor, type, answer, fanswers
+         FROM ritems WHERE id = ?1 LIMIT 1;",
+    )?;
+
+    stmt.query_row([id], row_to_item)
+}
+pub fn get_random_item(app: &tauri::AppHandle, rcatid: i64) -> Result<Option<Item>> {
+    let conn = get_connection(app)?;
+    let mut stmt = conn.prepare(
+        "SELECT id, rcatid, item, descriptor, type, answer, fanswers
+         FROM ritems
+         WHERE rcatid = ?1
+         ORDER BY RANDOM()
+         LIMIT 1;",
+    )?;
+
+    stmt.query_row([rcatid], row_to_item).optional()
+}
+pub fn add_item(
+    app: &tauri::AppHandle,
+    rcatid: i64,
+    item: String,
+    descriptor: String,
+    item_type: String,
+    answer: String,
+    fanswers: String,
+) -> Result<i64> {
+    let conn = get_connection(app)?;
+
+    conn.execute(
+        "INSERT INTO ritems (rcatid, item, descriptor, type, answer, fanswers)
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6);",
+        params![rcatid, item, descriptor, item_type, answer, fanswers],
+    )?;
+
+    Ok(conn.last_insert_rowid())
+}
+pub fn update_item(
+    app: &tauri::AppHandle,
+    id: i64,
+    rcatid: i64,
+    item: String,
+    descriptor: String,
+    item_type: String,
+    answer: String,
+    fanswers: String,
+) -> Result<()> {
+    let conn = get_connection(app)?;
+
+    conn.execute(
+        "UPDATE ritems
+         SET rcatid = ?2, item = ?3, descriptor = ?4, type = ?5, answer = ?6, fanswers = ?7
+         WHERE id = ?1;",
+        params![id, rcatid, item, descriptor, item_type, answer, fanswers],
+    )?;
+
+    Ok(())
+}
+pub fn del_item(app: &tauri::AppHandle, id: i64) -> Result<()> {
+    let conn = get_connection(app)?;
+
+    conn.execute("DELETE FROM ritems WHERE id = ?1;", params![id])?;
 
     Ok(())
 }

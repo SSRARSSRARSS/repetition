@@ -15,3 +15,30 @@ div {
     user-select: none;
     cursor: pointer;
 }
+select {
+    border: solid #666 0.125em;
+    padding: 0.5em;
+    font-size: large;
+    background-color: #050505;
+    color: white;
+}
+#message {
+    color: #aaa;
+    font-size: medium;
+}
+#type {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1em;
+}
+.type-option {
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
+    cursor: pointer;
+    user-select: none;
+}
+.type-option input {
+    cursor: pointer;
+}

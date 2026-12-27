@@ -1,11 +1,50 @@
 <main>
-    <div id="name">
+    <div id="category">
+        <select [(ngModel)]="selectedCatId">
+            @for (view of viewList(); track $index) {
+            <option [ngValue]="returnViewId(view)">
+                {{ returnViewName(view) }}
+            </option>
+            }
+        </select>
+    </div>
+    <br />
+    <div id="item">
         <input type="text" placeholder="item" [(ngModel)]="itemInp" />
     </div>
-    <br /><br />
-    <div id="background">
-        <input type="text" placeholder="secondary" [(ngModel)]="secInp" />
+    <br />
+    <div id="descriptor">
+        <input type="text" placeholder="descriptor" [(ngModel)]="descriptorInp" />
     </div>
-    <br /><br />
-    <div id="confirm" (click)="addItem()">add-category</div>
+    <br />
+    <div id="type">
+        @for (type of itemTypes; track type) {
+        <label class="type-option">
+            <input
+                type="checkbox"
+                [checked]="isTypeSelected(type)"
+                (change)="toggleType(type, $event)"
+            />
+            {{ type }}
+        </label>
+        }
+    </div>
+    <br />
+    <div id="answer">
+        <input type="text" placeholder="answer" [(ngModel)]="answerInp" />
+    </div>
+    <br />
+    <div id="fanswers">
+        <input
+            type="text"
+            placeholder="fanswer1,fanswer2..."
+            [(ngModel)]="fanswersInp"
+        />
+    </div>
+    <br />
+    @if (message()) {
+    <div id="message">{{ message() }}</div>
+    <br />
+    }
+    <div id="confirm" (click)="addItem()">add-item</div>
 </main>

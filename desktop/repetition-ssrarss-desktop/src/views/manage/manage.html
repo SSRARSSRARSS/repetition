@@ -7,7 +7,11 @@
         <br /><br />
         <div class="conf-cont">
             <div class="descrip">{{ viewBack() }}</div>
-            <input type="text" [(ngModel)]="viewBackNew" />
+            <input
+                type="text"
+                placeholder="bg1,bg2,bg3..."
+                [(ngModel)]="viewBackNew"
+            />
         </div>
         <br /><br />
         <div class="conf-cont">
@@ -17,7 +21,74 @@
         </div>
     </div>
     <div id="item-modal" [style.display]="itemModalDisplay" class="modal">
-        ItemPlaceholder
+        <div class="conf-cont">
+            <div class="descrip">category</div>
+            <select [(ngModel)]="itemRcatId">
+                @for (view of viewList(); track $index) {
+                <option [ngValue]="returnViewId(view)">
+                    {{ returnViewName(view) }}
+                </option>
+                }
+            </select>
+        </div>
+        <br />
+        <div class="conf-cont">
+            <div class="descrip">item</div>
+            <input type="text" [(ngModel)]="itemInp" />
+        </div>
+        <br />
+        <div class="conf-cont">
+            <div class="descrip">descriptor</div>
+            <input type="text" [(ngModel)]="descriptorInp" />
+        </div>
+        <br />
+        <div class="conf-cont">
+            <div class="descrip">type<span style="margin-right: 4vw;"></span></div>
+            <div id="type-options">
+                @for (type of itemTypes; track type) {
+                <label class="type-option">
+                    <input
+                        type="checkbox"
+                        [checked]="isItemTypeSelected(type)"
+                        (change)="toggleItemType(type, $event)"
+                    />
+                    {{ type }}
+                </label>
+                }
+            </div>
+        </div>
+        <br />
+        <div class="conf-cont">
+            <div class="descrip">answer</div>
+            <input type="text" [(ngModel)]="answerInp" />
+        </div>
+        <br />
+        <div class="conf-cont">
+            <div class="descrip">fanswers</div>
+            <input
+                type="text"
+                placeholder="fanswer1,fanswer2..."
+                [(ngModel)]="fanswersInp"
+            />
+        </div>
+        <br /><br />
+        @if (itemMessage()) {
+        <div id="item-message">{{ itemMessage() }}</div>
+        <br />
+        }
+        <div class="conf-cont">
+            <div id="confirm" (click)="confirmItem()">confirm</div>
+            <div id="confirm" (click)="cancel()">cancel</div>
+            <div id="confirm" (click)="deleteItem()">delete</div>
+        </div>
+    </div>
+    <div id="confirm-modal" [style.display]="confirmDisplay" class="modal confirm-modal">
+        <div class="confirm-text">{{ confirmMessage() }}</div>
+        <br /><br />
+        <div class="conf-cont">
+            <div id="confirm" (click)="confirmDelete()">confirm</div>
+            <div id="confirm" (click)="cancelDelete()">cancel</div>
+        </div>
     </div>
 </div>
 <main>
@@ -26,8 +97,20 @@
             <table>
                 <thead>
                     <th>itemName</th>
+                    <th>catName</th>
                     <th></th>
                 </thead>
+                <tbody>
+                    @for (item of items(); track $index) {
+                    <tr>
+                        <td>{{ returnItemText(item) }}</td>
+                        <td>{{ returnItemCategory(item) }}</td>
+                        <td class="edit-btn" (click)="editModalItem(item)">
+                            e?
+                        </td>
+                    </tr>
+                    }
+                </tbody>
             </table>
         </section>
         <section id="sect-r">
@@ -37,7 +120,7 @@
                     <th></th>
                 </thead>
                 <tbody>
-                    @for(view of viewList();track $index){
+                    @for (view of viewList(); track $index) {
                     <tr>
                         <td>{{ returnViewName(view) }}</td>
                         <td class="edit-btn" (click)="editModalView(view)">

@@ -1,0 +1,131 @@
+<div class="background-div">
+    @for (char of charArr(); track $index){
+    <div class="background-char" [style.opacity]="opacityVal($index)">
+        {{char}}
+    </div>
+    }
+</div>
+<main>
+    @if (currentItem() && mode() !== 'img') {
+    <div class="mode-bar">
+        @for (option of modeOptions(); track option) {
+        <button
+            type="button"
+            class="mode-btn"
+            [class.active]="mode() === option"
+            (click)="setMode(option)"
+        >
+            {{ option }}
+        </button>
+        }
+    </div>
+    }
+    <div class="repetition">
+        @if (loading()) {
+        <div class="notice">loading...</div>
+        } @else if (!currentItem()) {
+        <div class="notice">No items in this category yet.</div>
+        } @else {
+        <div class="prompt">
+            @if (mode() === 'img') {
+            <img
+                class="item-image"
+                [src]="imageSrc(currentItem()?.item)"
+                alt="item"
+            />
+            } @else {
+            <div class="item-text">{{ currentItem()?.item }}</div>
+            }
+        </div>
+
+        @if (mode() === 'typing') {
+        @if (!answered()) {
+        <div class="answer-area">
+            <input
+                type="text"
+                placeholder="answer"
+                [(ngModel)]="typedAnswer"
+                (keyup.enter)="checkTyping()"
+            />
+            <button type="button" class="action-btn" (click)="checkTyping()">
+                check
+            </button>
+        </div>
+        } @else {
+        <div class="answer-result">
+            <div class="feedback">
+                @if (isCorrect()) {
+                <div>correct</div>
+                } @else {
+                <div>incorrect</div>
+                <div class="result-detail">
+                    answer: {{ currentItem()?.answer }}
+                </div>
+                @if (currentItem()?.descriptor) {
+                <div class="result-detail">
+                    descriptor: {{ currentItem()?.descriptor }}
+                </div>
+                }
+                }
+            </div>
+            <button type="button" class="next-btn" (click)="nextItem()">
+                next
+            </button>
+        </div>
+        }
+        }
+
+        @if (mode() === 'choice') {
+        @if (!answered()) {
+        <div class="choices">
+            @for (choice of choices(); track $index) {
+            <button
+                type="button"
+                class="choice-btn"
+                (click)="choose(choice)"
+            >
+                {{ choice }}
+            </button>
+            }
+        </div>
+        } @else {
+        <div class="answer-result">
+            <div class="feedback">
+                @if (isCorrect()) {
+                <div>correct</div>
+                } @else {
+                <div>incorrect</div>
+                <div class="result-detail">
+                    answer: {{ currentItem()?.answer }}
+                </div>
+                @if (currentItem()?.descriptor) {
+                <div class="result-detail">
+                    descriptor: {{ currentItem()?.descriptor }}
+                </div>
+                }
+                }
+            </div>
+            <button type="button" class="next-btn" (click)="nextItem()">
+                next
+            </button>
+        </div>
+        }
+        }
+
+        @if (mode() === 'img') {
+        @if (!revealed()) {
+        <button type="button" class="action-btn" (click)="reveal()">
+            reveal answer
+        </button>
+        } @else {
+        <div class="answer-result">
+            <div class="answer-reveal">{{ currentItem()?.answer }}</div>
+            <button type="button" class="next-btn" (click)="nextItem()">
+                next
+            </button>
+        </div>
+        }
+        }
+        }
+    </div>
+</main>
