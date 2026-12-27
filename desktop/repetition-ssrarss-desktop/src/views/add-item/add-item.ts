@@ -2,6 +2,7 @@ import { ChangeDetectorRef, Component, OnInit, inject, signal } from '@angular/c
 import { FormsModule } from '@angular/forms';
 import { ViewCmd } from '../../service/view-cmd';
 import { ItemCmd, ITEM_TYPES } from '../../service/item-cmd';
+import { imageSrc, looksLikeImage } from '../../service/image';
 
 @Component({
   imports: [FormsModule],
@@ -52,6 +53,28 @@ export class AddItem implements OnInit {
         } else {
             this.selectedTypes = this.selectedTypes.filter(t => t !== type)
         }
+    }
+    onItemPaste(event: ClipboardEvent) {
+        const text = event.clipboardData?.getData('text')
+        if (!text || text.length <= 100000) return
+        event.preventDefault()
+        this.itemInp = text.trim()
+        this.cdr.markForCheck()
+    }
+    onImageFileSelected(event: Event) {
+        const input = event.target as HTMLInputElement
+        const file = input.files?.[0]
+        if (!file) return
+        const reader = new FileReader()
+        reader.onload = () => {
+            this.itemInp = String(reader.result ?? "")
+            input.value = ""
+            this.cdr.markForCheck()
+        }
+        reader.readAsDataURL(file)
+    }
+    previewSrc() {
+        return looksLikeImage(this.itemInp) ? imageSrc(this.itemInp) : ""
     }
 
     async addItem() {

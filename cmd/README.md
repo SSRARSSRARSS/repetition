@@ -45,6 +45,15 @@ open (existing data is untouched).
 ./cmd/repetition.py items random --category Chinese
 ```
 
+For large values such as base64 images, read the value from a file instead of
+passing it as a shell argument:
+
+```sh
+./cmd/repetition.py items add --category Math --item-file image.b64 \
+  --type img --answer "Tokio"
+./cmd/repetition.py items update 305 --item-file image.b64
+```
+
 Use `--compact` for single-line JSON. List-like arguments (`--background`,
 `--type`, `--fanswers`) accept comma-separated values, repeated flags, or a
 JSON array. Item types are validated against `typing`, `choice`, `reversible`,

@@ -175,6 +175,14 @@ def get_item_by_id(conn: sqlite3.Connection, item_id: int) -> sqlite3.Row:
     return row
 
 
+def read_item_file(path_text: str) -> str:
+    path = Path(path_text).expanduser()
+    try:
+        return path.read_text(encoding="utf-8").strip()
+    except OSError as exc:
+        raise CliError(f"Cannot read item file '{path_text}': {exc}") from exc
+
+
 def handle_categories(conn: sqlite3.Connection, args: argparse.Namespace) -> Any:
     if args.action == "list":
         rows = conn.execute(
@@ -272,9 +280,12 @@ def handle_items(conn: sqlite3.Connection, args: argparse.Namespace) -> Any:
 
     if args.action == "add":
         category = resolve_category(conn, args.category)
-        item_text = args.item.strip()
+        if args.item_file is not None:
+            item_text = read_item_file(args.item_file)
+        else:
+            item_text = (args.item or "").strip()
         if not item_text:
-            raise CliError("--item cannot be empty")
+            raise CliError("--item or --item-file is required")
         descriptor = args.descriptor.strip() if args.descriptor else ""
         item_types = parse_types(args.type)
         answer = args.answer.strip() if args.answer else ""
@@ -305,7 +316,11 @@ def handle_items(conn: sqlite3.Connection, args: argparse.Namespace) -> Any:
         else:
             rcatid = row["rcatid"]
 
-        if args.item is not None:
+        if args.item_file is not None:
+            item_text = read_item_file(args.item_file)
+            if not item_text:
+                raise CliError("Item file cannot be empty")
+        elif args.item is not None:
             item_text = args.item.strip()
             if not item_text:
                 raise CliError("--item cannot be empty")
@@ -485,7 +500,11 @@ def build_parser() -> argparse.ArgumentParser:
     i_add.add_argument(
         "-c", "--category", required=True, help="Category id or exact name."
     )
-    i_add.add_argument("--item", required=True, help="Item prompt/question text.")
+    i_add.add_argument("--item", help="Item prompt/question text (or use --item-file).")
+    i_add.add_argument(
+        "--item-file",
+        help="Read item prompt/question text (e.g. base64 image) from a file.",
+    )
     i_add.add_argument(
         "--descriptor", default="", help="Optional descriptor/hint text (stored, not shown)."
     )
@@ -509,6 +528,10 @@ def build_parser() -> argparse.ArgumentParser:
     i_update.add_argument("id", type=int, help="Item id.")
     i_update.add_argument("-c", "--category", help="New category id or exact name.")
     i_update.add_argument("--item", help="New prompt/question text.")
+    i_update.add_argument(
+        "--item-file",
+        help="Read new prompt/question text (e.g. base64 image) from a file.",
+    )
     i_update.add_argument("--descriptor", help="New descriptor text.")
     i_update.add_argument(
         "--type",

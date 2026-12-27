@@ -34,9 +34,31 @@
         <br />
         <div class="conf-cont">
             <div class="descrip">item</div>
-            <input type="text" [(ngModel)]="itemInp" />
+            <textarea
+                rows="2"
+                [(ngModel)]="itemInp"
+                (paste)="onItemPaste($event)"
+            ></textarea>
         </div>
         <br />
+        @if (selectedItemTypes.includes('img')) {
+        <div class="conf-cont">
+            <div class="descrip">image file</div>
+            <input
+                type="file"
+                accept="image/*"
+                (change)="onImageFileSelected($event)"
+            />
+        </div>
+        <br />
+        @if (previewSrc()) {
+        <div class="conf-cont">
+            <div class="descrip">preview</div>
+            <img class="item-preview" [src]="previewSrc()" alt="preview" />
+        </div>
+        <br />
+        }
+        }
         <div class="conf-cont">
             <div class="descrip">descriptor</div>
             <input type="text" [(ngModel)]="descriptorInp" />

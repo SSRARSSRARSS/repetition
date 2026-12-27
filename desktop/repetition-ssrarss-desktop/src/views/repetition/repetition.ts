@@ -6,6 +6,7 @@ import { interval } from 'rxjs';
 import { ViewCmd } from '../../service/view-cmd';
 import { ItemCmd, RepItem } from '../../service/item-cmd';
 import { SideCmd } from '../../service/side-cmd';
+import { imageSrc as toImageSrc } from '../../service/image';
 
 type AnswerMode = 'typing' | 'choice' | 'img';
 
@@ -226,8 +227,6 @@ export class Repetition implements OnInit {
     }
 
     imageSrc(raw: string | null | undefined): string {
-        if (!raw) return ""
-        if (raw.startsWith("data:")) return raw
-        return `data:image/png;base64,${raw}`
+        return toImageSrc(raw)
     }
 }

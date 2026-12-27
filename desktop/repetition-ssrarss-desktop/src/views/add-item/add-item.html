@@ -10,9 +10,30 @@
     </div>
     <br />
     <div id="item">
-        <input type="text" placeholder="item" [(ngModel)]="itemInp" />
+        <textarea
+            rows="2"
+            placeholder="item"
+            [(ngModel)]="itemInp"
+            (paste)="onItemPaste($event)"
+        ></textarea>
     </div>
     <br />
+    @if (selectedTypes.includes('img')) {
+    <div id="image-file">
+        <input
+            type="file"
+            accept="image/*"
+            (change)="onImageFileSelected($event)"
+        />
+    </div>
+    <br />
+    @if (previewSrc()) {
+    <div id="image-preview">
+        <img class="item-preview" [src]="previewSrc()" alt="preview" />
+    </div>
+    <br />
+    }
+    }
     <div id="descriptor">
         <input type="text" placeholder="descriptor" [(ngModel)]="descriptorInp" />
     </div>

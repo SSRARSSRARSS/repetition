@@ -26,6 +26,25 @@ select {
     color: #aaa;
     font-size: medium;
 }
+textarea {
+    width: 70%;
+    min-height: 3em;
+    border: solid #666 0.125em;
+    padding: 0.5em;
+    font-family: monospace;
+    font-size: large;
+    background-color: #050505;
+    color: white;
+    resize: vertical;
+}
+input[type="file"] {
+    font-size: medium;
+}
+.item-preview {
+    max-width: 70%;
+    max-height: 150px;
+    object-fit: contain;
+}
 #type {
     display: flex;
     flex-wrap: wrap;

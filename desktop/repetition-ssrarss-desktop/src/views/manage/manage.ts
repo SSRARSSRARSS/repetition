@@ -1,6 +1,7 @@
 import { ChangeDetectorRef, Component, OnInit, inject, signal } from '@angular/core';
 import { ViewCmd } from '../../service/view-cmd';
 import { ItemCmd, ITEM_TYPES, RepItem } from '../../service/item-cmd';
+import { imageSrc, looksLikeImage } from '../../service/image';
 import { FormsModule } from '@angular/forms';
 
 @Component({
@@ -50,18 +51,23 @@ export class Manage implements OnInit {
         this.cdr.markForCheck()
     }
 
+    private truncate(text: string, max = 30): string {
+        if (text.length <= max) return text
+        return `${text.slice(0, max)}…`
+    }
+
     returnViewName(view: Array<any>) {
-        return view[1]
+        return this.truncate(view[1] ?? "")
     }
     returnViewId(view: Array<any>) {
         return view[0]
     }
     returnItemText(item: RepItem) {
-        return item.item ?? ""
+        return this.truncate(item.item ?? "")
     }
     returnItemCategory(item: RepItem) {
         const found = this.viewList().find((view: Array<any>) => this.returnViewId(view) === item.rcatid)
-        return found ? this.returnViewName(found) : ""
+        return found ? this.truncate(found[1] ?? "") : ""
     }
 
     async editModalView(view: Array<any>) {
@@ -117,6 +123,28 @@ export class Manage implements OnInit {
         } else {
             this.selectedItemTypes = this.selectedItemTypes.filter(t => t !== type)
         }
+    }
+    onItemPaste(event: ClipboardEvent) {
+        const text = event.clipboardData?.getData('text')
+        if (!text || text.length <= 100000) return
+        event.preventDefault()
+        this.itemInp = text.trim()
+        this.cdr.markForCheck()
+    }
+    onImageFileSelected(event: Event) {
+        const input = event.target as HTMLInputElement
+        const file = input.files?.[0]
+        if (!file) return
+        const reader = new FileReader()
+        reader.onload = () => {
+            this.itemInp = String(reader.result ?? "")
+            input.value = ""
+            this.cdr.markForCheck()
+        }
+        reader.readAsDataURL(file)
+    }
+    previewSrc() {
+        return looksLikeImage(this.itemInp) ? imageSrc(this.itemInp) : ""
     }
     async confirmItem() {
         if (!this.currentItemId || this.itemRcatId === null) return
