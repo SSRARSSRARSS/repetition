@@ -1,0 +1,6 @@
+<main>
+    <div class="title">guessed so far</div>
+    @for (item of sideCmd.getList(); track $index) {
+    <div class="item">{{ entryText(item) }}</div>
+    }
+</main>

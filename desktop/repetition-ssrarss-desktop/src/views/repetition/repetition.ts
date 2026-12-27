@@ -5,6 +5,7 @@ import { ActivatedRoute } from '@angular/router';
 import { interval } from 'rxjs';
 import { ViewCmd } from '../../service/view-cmd';
 import { ItemCmd, RepItem } from '../../service/item-cmd';
+import { SideCmd } from '../../service/side-cmd';
 
 type AnswerMode = 'typing' | 'choice' | 'img';
 
@@ -19,6 +20,7 @@ export class Repetition implements OnInit {
     private itemCmd = inject(ItemCmd)
     private destroyRef = inject(DestroyRef)
     private route = inject(ActivatedRoute)
+    private sideList = inject(SideCmd)
 
     title = signal("Placeholder")
     chars: string[] = ['S','S','R','A']
@@ -212,6 +214,14 @@ export class Repetition implements OnInit {
 
     nextItem() {
         if (this.categoryId === null || this.loading()) return
+        const item = this.currentItem()
+        if (item) {
+            this.sideList.addElement({
+                item,
+                answer: item.answer ?? "",
+                correct: this.mode() === 'img' ? null : this.isCorrect(),
+            })
+        }
         this.loadRandomItem(this.categoryId)
     }
 

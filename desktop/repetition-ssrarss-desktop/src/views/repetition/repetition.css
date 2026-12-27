@@ -86,13 +86,17 @@ main {
 }
 .answer-area {
     display: flex;
+    align-items: center;
     justify-content: center;
-    gap: 0.5em;
+    gap: 1em;
     width: 100%;
     background-color: transparent;
 }
 .answer-area input {
-    width: 70%;
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    box-sizing: border-box;
 }
 .action-btn,
 .choice-btn,
@@ -104,6 +108,13 @@ main {
     font-size: large;
     padding: 0.5em 1em;
     cursor: pointer;
+}
+.action-btn,
+.next-btn {
+    flex-shrink: 0;
+    min-width: 6em;
+    box-sizing: border-box;
+    text-align: center;
 }
 .action-btn:disabled,
 .choice-btn:disabled {
@@ -132,6 +143,7 @@ main {
 .feedback {
     flex: 1 1 0;
     min-width: 0;
+    box-sizing: border-box;
     border: solid #666 0.125em;
     padding: 0.5em 1em;
     background-color: #050505;

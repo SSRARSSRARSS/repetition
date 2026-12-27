@@ -54,10 +54,7 @@
         } @else {
         <div class="answer-result">
             <div class="feedback">
-                @if (isCorrect()) {
-                <div>correct</div>
-                } @else {
-                <div>incorrect</div>
+                <div>{{ isCorrect() ? 'correct' : 'incorrect' }}</div>
                 <div class="result-detail">
                     answer: {{ currentItem()?.answer }}
                 </div>
@@ -65,7 +62,6 @@
                 <div class="result-detail">
                     descriptor: {{ currentItem()?.descriptor }}
                 </div>
-                }
                 }
             </div>
             <button type="button" class="next-btn" (click)="nextItem()">
@@ -91,10 +87,7 @@
         } @else {
         <div class="answer-result">
             <div class="feedback">
-                @if (isCorrect()) {
-                <div>correct</div>
-                } @else {
-                <div>incorrect</div>
+                <div>{{ isCorrect() ? 'correct' : 'incorrect' }}</div>
                 <div class="result-detail">
                     answer: {{ currentItem()?.answer }}
                 </div>
@@ -102,7 +95,6 @@
                 <div class="result-detail">
                     descriptor: {{ currentItem()?.descriptor }}
                 </div>
-                }
                 }
             </div>
             <button type="button" class="next-btn" (click)="nextItem()">
